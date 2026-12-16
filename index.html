@@ -31,7 +31,7 @@
     }
 
     section[id] {
-      scroll-margin-top: 104px;
+      scroll-margin-top: 88px;
     }
 
     body {
@@ -64,16 +64,28 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
+      gap: 12px;
       text-decoration: none;
     }
 
     .site-logo-img {
-      height: 78px;
+      height: 54px;
       width: auto;
-      max-width: 280px;
+      max-width: 180px;
       object-fit: contain;
       display: block;
       border-radius: 6px;
+    }
+
+    .brand-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--red-primary);
+      letter-spacing: -0.4px;
+    }
+
+    .brand-text span {
+      color: var(--text-dark);
     }
 
     nav {
@@ -513,8 +525,10 @@
         grid-template-columns: 1fr;
       }
       .site-logo-img {
-        height: 62px;
-        max-width: 220px;
+        height: 44px;
+      }
+      .brand-text {
+        font-size: 1.15rem;
       }
       nav {
         gap: 14px;
@@ -524,16 +538,12 @@
 </head>
 <body>
 
-  <!-- INTESTAZIONE E MENU CON SOLO LOGO GRANDE -->
+  <!-- INTESTAZIONE E MENU CON LOGO -->
   <header>
     <div class="nav-container">
       <a href="#top" class="brand-link">
-        <img
-          src="https://raw.githubusercontent.com/euroffice-italia/euroffice-italia.github.io/main/LOGO.jpg"
-          onerror="this.onerror=null;this.src='LOGO.jpg';"
-          alt="Logo Euroffice Italia - Etichettatura e Consumabili"
-          class="site-logo-img"
-        >
+        <img src="logo.jpg" alt="Logo Euroffice Italia - Etichettatura e Consumabili" class="site-logo-img">
+        <span class="brand-text">Euroffice <span>Italia</span></span>
       </a>
       <nav>
         <a href="#prodotti">Prodotti</a>
