@@ -85,7 +85,6 @@
       font-weight: 700;
       font-size: 0.95rem;
       padding: 6px 4px;
-      cursor: pointer;
       transition: color 0.2s;
     }
 
@@ -147,7 +146,6 @@
       font-weight: 700;
       text-decoration: none;
       font-size: 0.96rem;
-      cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -201,7 +199,7 @@
       font-size: 1.02rem;
     }
 
-    /* GRIGLIA PRODOTTI CLICCABILI */
+    /* GRIGLIA PRODOTTI CON DETAILS NATIVO (FUNZIONA SEMPRE) */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -209,7 +207,7 @@
       align-items: start;
     }
 
-    .product-card {
+    details.product-card {
       background: var(--bg-white);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
@@ -218,14 +216,19 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .product-card:hover,
-    .product-card.open {
+    details.product-card:hover,
+    details.product-card[open] {
       border-color: var(--red-primary);
       box-shadow: 0 12px 28px rgba(211, 47, 47, 0.1);
     }
 
-    .card-header-clickable {
+    details.product-card summary {
+      list-style: none;
       cursor: pointer;
+    }
+
+    details.product-card summary::-webkit-details-marker {
+      display: none;
     }
 
     .product-tag {
@@ -249,7 +252,7 @@
       margin-bottom: 16px;
     }
 
-    .toggle-btn {
+    .fake-btn {
       width: 100%;
       background: var(--red-light);
       color: var(--red-primary);
@@ -258,39 +261,33 @@
       border-radius: 9px;
       font-weight: 700;
       font-size: 0.92rem;
-      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: background 0.2s, color 0.2s;
     }
 
-    .toggle-btn:hover,
-    .product-card.open .toggle-btn {
+    details.product-card:hover .fake-btn,
+    details.product-card[open] .fake-btn {
       background: var(--red-primary);
       color: #ffffff;
       border-color: var(--red-primary);
     }
 
     .arrow {
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
       font-size: 0.85rem;
     }
 
-    .product-card.open .arrow {
+    details.product-card[open] .arrow {
       transform: rotate(180deg);
     }
 
     /* PANNELLO MISURE ESPLOSO */
     .measures-panel {
-      display: none;
       margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-    }
-
-    .product-card.open .measures-panel {
-      display: block;
     }
 
     .measures-title {
@@ -511,9 +508,9 @@
     <div class="nav-container">
       <a href="#top" class="logo">Euroffice <span>Italia</span></a>
       <nav>
-        <a href="#prodotti" data-scroll-target="prodotti">Prodotti</a>
-        <a href="#chi-siamo" data-scroll-target="chi-siamo">Chi Siamo</a>
-        <a href="#contatti" data-scroll-target="contatti">Contatti</a>
+        <a href="#prodotti">Prodotti</a>
+        <a href="#chi-siamo">Chi Siamo</a>
+        <a href="#contatti">Contatti</a>
       </nav>
     </div>
   </header>
@@ -525,8 +522,8 @@
       <h1>Tutto per l'etichettatura, la stampa e la gestione del tuo punto vendita</h1>
       <p>Rotoli termici omologati, etichette adesive, prezzatrici Printex a 1 o 2 righe, offerte speciali e ricambi originali per negozi, supermercati, bar, ristoranti e uffici.</p>
       <div class="hero-buttons">
-        <a href="#prodotti" data-scroll-target="prodotti" class="btn btn-white">Esplora Categorie e Misure</a>
-        <a href="#contatti" data-scroll-target="contatti" class="btn btn-outline">Contattaci Subito</a>
+        <a href="#prodotti" class="btn btn-white">Esplora Categorie e Misure</a>
+        <a href="#contatti" class="btn btn-outline">Contattaci Subito</a>
       </div>
     </div>
   </section>
@@ -536,24 +533,24 @@
     <div class="container">
       <div class="section-header">
         <h2>I Nostri Prodotti</h2>
-        <p>Clicca su una categoria per visualizzare le misure principali disponibili.</p>
+        <p>Clicca su una categoria per aprire l'elenco delle misure principali e dei prezzi.</p>
       </div>
 
       <div class="products-grid">
         
         <!-- 1. ROTOLI TERMICI -->
-        <article class="product-card" id="cat-rotoli">
-          <div class="card-header-clickable" data-card-id="cat-rotoli">
+        <details class="product-card">
+          <summary>
             <div class="product-tag">Cassa & POS</div>
             <h3>Rotoli Termici</h3>
             <p>Carta termica certificata BPA Free per registratori di cassa telematici, POS, bilance ed eliminacode.</p>
-          </div>
-          <button type="button" class="toggle-btn" data-card-id="cat-rotoli">
-            <span>Vedi misure principali</span>
-            <span class="arrow">▼</span>
-          </button>
+            <div class="fake-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
           <div class="measures-panel">
-            <div class="measures-title">Misure principali</div>
+            <div class="measures-title">Misure principali (Bozza)</div>
             <table class="measures-table">
               <thead>
                 <tr>
@@ -563,40 +560,40 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>57 x 20 mm (o mt)</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>57 x 20 mt (POS)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>57 x 30 mm (o mt)</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>57 x 30 mt (POS / Cassa)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>80 x 60 mm (o mt)</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>80 x 60 mt (Cassa Telematica)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>80 x 80 mm (o mt)</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>80 x 80 mt (Alto consumo)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
               </tbody>
             </table>
-            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
           </div>
-        </article>
+        </details>
 
         <!-- 2. ADESIVI -->
-        <article class="product-card" id="cat-adesivi">
-          <div class="card-header-clickable" data-card-id="cat-adesivi">
+        <details class="product-card">
+          <summary>
             <div class="product-tag">Promozione & Segnaletica</div>
             <h3>Adesivi</h3>
             <p>Adesivi resistenti per vetrine, promozioni, avvisi interni, imballaggi e identificazione merci.</p>
-          </div>
-          <button type="button" class="toggle-btn" data-card-id="cat-adesivi">
-            <span>Vedi misure principali</span>
-            <span class="arrow">▼</span>
-          </button>
+            <div class="fake-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
           <div class="measures-panel">
-            <div class="measures-title">Misure principali</div>
+            <div class="measures-title">Misure principali (Bozza)</div>
             <table class="measures-table">
               <thead>
                 <tr>
@@ -606,40 +603,40 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>Ø 30 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>Bollini Ø 30 mm (Sconti / Promo)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>Ø 50 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>Bollini Ø 50 mm (Sconti / Promo)</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>70 x 50 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>Rettangolari 70 x 50 mm</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
                 <tr>
-                  <td>100 x 70 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>Adesivi Imballaggio 100 x 70 mm</td>
+                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
                 </tr>
               </tbody>
             </table>
-            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
           </div>
-        </article>
+        </details>
 
         <!-- 3. ETICHETTE -->
-        <article class="product-card" id="cat-etichette">
-          <div class="card-header-clickable" data-card-id="cat-etichette">
+        <details class="product-card">
+          <summary>
             <div class="product-tag">Logistica & Bilance</div>
             <h3>Etichette</h3>
             <p>Etichette in bobina o fogli per stampanti termiche, trasferimento termico, bilance e codici a barre.</p>
-          </div>
-          <button type="button" class="toggle-btn" data-card-id="cat-etichette">
-            <span>Vedi misure principali</span>
-            <span class="arrow">▼</span>
-          </button>
+            <div class="fake-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
           <div class="measures-panel">
-            <div class="measures-title">Misure principali</div>
+            <div class="measures-title">Misure principali (Bozza)</div>
             <table class="measures-table">
               <thead>
                 <tr>
@@ -649,25 +646,223 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>58 x 43 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>58 x 43 mm (Bilance / Retail)</td>
+                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
                 </tr>
                 <tr>
-                  <td>58 x 60 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>58 x 60 mm (Bilance / Ingredienti)</td>
+                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
                 </tr>
                 <tr>
-                  <td>100 x 50 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>100 x 50 mm (Magazzino / Barcode)</td>
+                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
                 </tr>
                 <tr>
-                  <td>100 x 150 mm</td>
-                  <td><span class="price-badge">--,-- €</span></td>
+                  <td>100 x 150 mm (Spedizioni / Corrieri)</td>
+                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
                 </tr>
               </tbody>
             </table>
-            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
           </div>
-        </article>
+        </details>
 
-        <!-- 4. ETICH
+        <!-- 4. ETICHETTE PREZZATRICE -->
+        <details class="product-card">
+          <summary>
+            <div class="product-tag">Consumabili Prezzatura</div>
+            <h3>Etichette Prezzatrice</h3>
+            <p>Rotoli di etichette sagomate e rettangolari compatibili con prezzatrici manuali a 1 o 2 righe.</p>
+            <div class="fake-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
+          <div class="measures-panel">
+            <div class="measures-title">Misure principali (Bozza)</div>
+            <table class="measures-table">
+              <thead>
+                <tr>
+                  <th>Misura</th>
+                  <th>Prezzo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>22 x 12 mm (1 riga - onda / rett.)</td>
+                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                </tr>
+                <tr>
+                  <td>26 x 12 mm (1 riga - onda / rett.)</td>
+                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                </tr>
+                <tr>
+                  <td>26 x 16 mm (2 righe - onda / rett.)</td>
+                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                </tr>
+                <tr>
+                  <td>29 x 28 mm (2/3 righe)</td>
+                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+          </div>
+        </details>
+
+        <!-- 5. PREZZATRICI -->
+        <details class="product-card">
+          <summary>
+            <div class="product-tag">Printex • 1 o 2 Righe • Offerte Speciali</div>
+            <h3>Prezzatrici</h3>
+            <p>Prezzatrici Printex a 1 riga o 2 righe per prezzi, lotti e scadenze, disponibili anche in offerte speciali.</p>
+            <div class="fake-btn">
+              <span>Vedi modelli Printex e offerte</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
+          <div class="measures-panel">
+            <div class="measures-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
+            <table class="measures-table">
+              <thead>
+                <tr>
+                  <th>Modello / Misura</th>
+                  <th>Prezzo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+                <tr>
+                  <td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+                <tr>
+                  <td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+                <tr>
+                  <td>Offerta Speciale Printex + Etichette <span class="offer-badge">Offerta Speciale</span></td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+          </div>
+        </details>
+
+        <!-- 6. TAMPONI PREZZATRICI -->
+        <details class="product-card">
+          <summary>
+            <div class="product-tag">Ricambi Originali</div>
+            <h3>Tamponi Prezzatrici</h3>
+            <p>Rulli inchiostratori e tamponi di ricambio per prezzatrici Printex e principali modelli in commercio.</p>
+            <div class="fake-btn">
+              <span>Vedi modelli principali</span>
+              <span class="arrow">▼</span>
+            </div>
+          </summary>
+          <div class="measures-panel">
+            <div class="measures-title">Modelli principali (Bozza)</div>
+            <table class="measures-table">
+              <thead>
+                <tr>
+                  <th>Modello / Misura</th>
+                  <th>Prezzo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tampone Printex 1 Riga (22x12 / 26x12)</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+                <tr>
+                  <td>Tampone Printex 2 Righe (26x16)</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+                <tr>
+                  <td>Tampone ricambio universale</td>
+                  <td><span class="price-badge">€ 0,00</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE CHI SIAMO (BOZZA) -->
+  <section id="chi-siamo" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="product-tag">La Nostra Azienda</div>
+          <h2>Chi Siamo</h2>
+          <p><strong>Euroffice Italia</strong> è il partner di riferimento per negozi, supermercati, bar, ristoranti, tabaccherie e uffici nella fornitura rapida di consumabili e attrezzature per il punto vendita.</p>
+          <p>Offriamo un assortimento selezionato di rotoli termici omologati, etichette adesive di ogni formato, prezzatrici Printex a 1 e 2 righe e ricambi originali, garantendo qualità costante, prezzi competitivi e assistenza diretta per scegliere sempre la soluzione più adatta alla tua attività.</p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4>Forniture Rapide</h4>
+            <p>Disponibilità immediata su rotoli, etichette e ricambi di consumo quotidiano.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Qualità Certificata</h4>
+            <p>Carta termica BPA Free omologata e adesivi testati per ogni superficie.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Consulenza Diretta</h4>
+            <p>Supporto rapido per individuare la misura esatta per cassa, bilancia o prezzatrice.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Offerte Dedicate</h4>
+            <p>Pacchetti risparmio su quantità e promozioni speciali su prezzatrici Printex.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE CONTATTI -->
+  <section id="contatti">
+    <div class="container">
+      <div class="contact-card">
+        <h2>Contattaci per Ordini e Preventivi</h2>
+        <p>Siamo a tua disposizione per informazioni sui prodotti, prezzi riservati e ordini rapidi anche tramite WhatsApp.</p>
+        
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>Telefono / WhatsApp 1</h4>
+            <a href="tel:+393384846324">338 4846324</a>
+            <a href="https://wa.me/393384846324" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
+          </div>
+
+          <div class="contact-box">
+            <h4>Telefono / WhatsApp 2</h4>
+            <a href="tel:+393472792480">347 2792480</a>
+            <a href="https://wa.me/393472792480" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
+          </div>
+
+          <div class="contact-box">
+            <h4>Email Aziendale</h4>
+            <a href="mailto:eurofficeit@gmail.com">eurofficeit@gmail.com</a>
+            <a href="mailto:eurofficeit@gmail.com?subject=Richiesta%20informazioni%20Euroffice%20Italia" class="wa-link">Invia una Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Euroffice Italia — Forniture e consumabili per attività commerciali | Email: eurofficeit@gmail.com</p>
+  </footer>
+
+</body>
+</html>
