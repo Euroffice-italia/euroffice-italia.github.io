@@ -7,140 +7,532 @@
   <title>Euroffice Italia | Forniture per Attività Commerciali</title>
   <style>
     :root {
-      --red: #d32f2f;
+      --red-primary: #d32f2f;
       --red-dark: #9a0007;
-      --red-soft: #fff5f5;
-      --red-line: #ffcdd2;
-      --bg: #ffffff;
-      --gray: #f8f9fa;
-      --ink: #1f2937;
-      --muted: #5f6c7b;
-      --line: #e5e7eb;
+      --red-light: #fff5f5;
+      --red-border: #ffcdd2;
+      --bg-white: #ffffff;
+      --bg-gray: #f8f9fa;
+      --text-dark: #1f2937;
+      --text-muted: #5f6c7b;
+      --border: #e5e7eb;
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: 104px; }
-    body { background: var(--bg); color: var(--ink); line-height: 1.6; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 104px;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: #fff; border-bottom: 2px solid var(--red);
-      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid var(--red-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
-    .nav-wrap {
-      max-width: 1140px; margin: 0 auto; padding: 10px 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    }
-    .logo-link { display: inline-flex; align-items: center; text-decoration: none; }
-    .site-logo { height: 78px; width: auto; max-width: 280px; object-fit: contain; display: block; border-radius: 6px; }
-    nav { display: flex; gap: 22px; }
-    nav a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: .95rem; }
-    nav a:hover { color: var(--red); }
 
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .site-logo-img {
+      height: 78px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 4px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--red-primary);
+    }
+
+    /* HERO SECTION */
     .hero {
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
-      color: #fff; padding: 76px 24px; text-align: center;
+      background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+      color: #ffffff;
+      padding: 76px 24px;
+      text-align: center;
     }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
     .badge {
-      display: inline-block; background: rgba(255,255,255,.16);
-      padding: 6px 15px; border-radius: 50px; font-size: .85rem; font-weight: 600; margin-bottom: 18px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 18px; font-weight: 800; }
-    .hero p { font-size: 1.08rem; color: #ffeaea; max-width: 660px; margin: 0 auto 30px; }
-    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn { padding: 13px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: .95rem; transition: .15s; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-w { background: #fff; color: var(--red); }
-    .btn-o { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid #fff; }
 
-    section { padding: 72px 24px; }
-    .wrap { max-width: 1140px; margin: 0 auto; }
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 46px; }
-    .sec-head h2 { font-size: 2rem; color: var(--red); margin-bottom: 10px; }
-    .sec-head p { color: var(--muted); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
-    .card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
-      padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,.04); transition: border-color .25s, box-shadow .25s;
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 800;
     }
-    .card:hover, .card.open { border-color: var(--red); box-shadow: 0 12px 28px rgba(211,47,47,.12); }
-    .trigger { cursor: pointer; user-select: none; }
-    .tag { font-size: .78rem; font-weight: 700; text-transform: uppercase; color: var(--red); margin-bottom: 6px; letter-spacing: .5px; }
-    .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: .94rem; margin-bottom: 16px; }
 
-    .toggle {
-      width: 100%; background: var(--red-soft); color: var(--red); border: 1px solid var(--red-line);
-      padding: 11px 16px; border-radius: 9px; font-weight: 700; font-size: .92rem; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; transition: .25s;
+    .hero p {
+      font-size: 1.1rem;
+      color: #ffeaea;
+      margin-bottom: 32px;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    .card:hover .toggle, .card.open .toggle { background: var(--red); color: #fff; border-color: var(--red); }
-    .arrow { transition: transform .35s cubic-bezier(.25,.8,.25,1); font-size: .85rem; }
-    .card.open .arrow { transform: rotate(180deg); }
 
-    .acc { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .38s cubic-bezier(.25,.8,.25,1), opacity .28s; }
-    .card.open .acc { grid-template-rows: 1fr; opacity: 1; }
-    .acc-in { overflow: hidden; }
-    .panel { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-    .panel-title { font-size: .8rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-
-    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: .9rem; }
-    th { text-align: left; padding: 7px 6px; border-bottom: 2px solid var(--red-line); color: var(--red); font-size: .82rem; }
-    td { padding: 8px 6px; border-bottom: 1px solid var(--line); }
-    .price { background: var(--gray); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: .82rem; white-space: nowrap; }
-    .offer { background: var(--red); color: #fff; padding: 2px 8px; border-radius: 50px; font-size: .72rem; font-weight: 700; margin-left: 6px; }
-    .mini-btn {
-      display: block; text-align: center; background: var(--ink); color: #fff; text-decoration: none;
-      padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: .88rem; transition: .2s;
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    .mini-btn:hover { background: var(--red); }
 
-    .about { background: var(--gray); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; align-items: center; }
-    .about h2 { font-size: 2rem; color: var(--red); margin-bottom: 14px; }
-    .about p { color: var(--muted); margin-bottom: 14px; }
-    .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .box { background: #fff; padding: 20px; border-radius: var(--radius); border-left: 4px solid var(--red); box-shadow: 0 4px 12px rgba(0,0,0,.03); }
-    .box h4 { margin-bottom: 6px; }
-    .box p { font-size: .88rem; margin: 0; }
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
 
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--red-primary);
+    }
+
+    .btn-white:hover {
+      background: #fff1f1;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* SEZIONI GENERALI */
+    section {
+      padding: 72px 24px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--red-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* GRIGLIA PRODOTTI CON ANIMAZIONE A TENDINA FLUIDA */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    .product-card:hover,
+    .product-card.open {
+      border-color: var(--red-primary);
+      box-shadow: 0 12px 28px rgba(211, 47, 47, 0.12);
+    }
+
+    .card-trigger {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .product-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.6px;
+    }
+
+    .product-card h3 {
+      font-size: 1.32rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      background: var(--red-light);
+      color: var(--red-primary);
+      border: 1px solid var(--red-border);
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover .toggle-btn,
+    .product-card.open .toggle-btn {
+      background: var(--red-primary);
+      color: #ffffff;
+      border-color: var(--red-primary);
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      font-size: 0.85rem;
+    }
+
+    .product-card.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* ANIMAZIONE A TENDINA */
+    .accordion-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s ease;
+    }
+
+    .product-card.open .accordion-wrapper {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .measures-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .measures-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .measures-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .measures-table th {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 2px solid var(--red-border);
+      color: var(--red-primary);
+      font-size: 0.82rem;
+    }
+
+    .measures-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dark);
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--bg-gray);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: var(--red-primary);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 50px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .order-mini-btn {
+      display: block;
+      text-align: center;
+      background: var(--text-dark);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+
+    .order-mini-btn:hover {
+      background: var(--red-primary);
+    }
+
+    /* CHI SIAMO */
+    .about-section {
+      background: var(--bg-gray);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      color: var(--red-primary);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .highlight-box {
+      background: var(--bg-white);
+      padding: 22px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--red-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .highlight-box h4 {
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .highlight-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* CONTATTI */
     .contact-card {
-      background: #fff; border: 2px solid var(--red); border-radius: 20px;
-      padding: 44px 24px; text-align: center; box-shadow: 0 12px 32px rgba(211,47,47,.08);
+      background: var(--bg-white);
+      border: 2px solid var(--red-primary);
+      border-radius: 20px;
+      padding: 48px 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(211, 47, 47, 0.08);
     }
-    .contact-card h2 { font-size: 1.9rem; color: var(--red); margin-bottom: 10px; }
-    .contact-card p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
-    .c-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: 900px; margin: 0 auto; }
-    .c-box { background: var(--red-soft); border: 1px solid var(--red-line); border-radius: 12px; padding: 20px; }
-    .c-box h4 { color: var(--red); font-size: .88rem; text-transform: uppercase; margin-bottom: 8px; }
-    .c-box a { display: block; color: var(--ink); font-weight: 700; font-size: 1.05rem; text-decoration: none; margin-bottom: 8px; }
-    .c-box a:hover { color: var(--red); }
-    .wa { display: inline-block !important; background: var(--red); color: #fff !important; padding: 7px 14px; border-radius: 7px; font-size: .85rem !important; }
-    .wa:hover { background: var(--red-dark); }
 
-    footer { background: var(--red-dark); color: #fff; text-align: center; padding: 26px 24px; font-size: .9rem; }
+    .contact-card h2 {
+      font-size: 1.95rem;
+      color: var(--red-primary);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 32px auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-box {
+      background: var(--red-light);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .contact-box h4 {
+      color: var(--red-primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-box a {
+      display: block;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+    .contact-box a:hover {
+      color: var(--red-primary);
+    }
+
+    .wa-link {
+      display: inline-block !important;
+      background: var(--red-primary);
+      color: #ffffff !important;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.85rem !important;
+      margin-top: 4px;
+    }
+
+    .wa-link:hover {
+      background: var(--red-dark);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--red-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.9rem;
+    }
 
     @media (max-width: 640px) {
-      .boxes { grid-template-columns: 1fr; }
-      .site-logo { height: 62px; max-width: 220px; }
-      nav { gap: 14px; }
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+      .site-logo-img {
+        height: 62px;
+        max-width: 220px;
+      }
+      nav {
+        gap: 14px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- INTESTAZIONE E MENU CON SOLO LOGO GRANDE -->
   <header>
-    <div class="nav-wrap">
-      <a href="#top" class="logo-link">
+    <div class="nav-container">
+      <a href="#top" class="brand-link">
         <img
           src="https://raw.githubusercontent.com/euroffice-italia/euroffice-italia.github.io/main/LOGO.jpg"
           onerror="this.onerror=null;this.src='LOGO.jpg';"
-          alt="Logo Euroffice Italia"
-          class="site-logo"
+          alt="Logo Euroffice Italia - Etichettatura e Consumabili"
+          class="site-logo-img"
         >
       </a>
       <nav>
@@ -151,218 +543,396 @@
     </div>
   </header>
 
+  <!-- HERO PRINCIPALE -->
   <section id="top" class="hero">
-    <div class="hero-inner">
+    <div class="hero-content">
       <span class="badge">Forniture professionali per punti vendita e aziende</span>
       <h1>Tutto per l'etichettatura, la stampa e la gestione del tuo punto vendita</h1>
       <p>Rotoli termici omologati, etichette adesive, prezzatrici Printex a 1 o 2 righe, offerte speciali e ricambi originali per negozi, supermercati, bar, ristoranti e uffici.</p>
-      <div class="hero-btns">
-        <a href="#prodotti" class="btn btn-w">Esplora Categorie e Misure</a>
-        <a href="#contatti" class="btn btn-o">Contattaci Subito</a>
+      <div class="hero-buttons">
+        <a href="#prodotti" class="btn btn-white">Esplora Categorie e Misure</a>
+        <a href="#contatti" class="btn btn-outline">Contattaci Subito</a>
       </div>
     </div>
   </section>
 
+  <!-- SEZIONE PRODOTTI -->
   <section id="prodotti">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="container">
+      <div class="section-header">
         <h2>I Nostri Prodotti</h2>
         <p>Clicca su una categoria per aprire a tendina le misure principali e i prezzi.</p>
       </div>
 
-      <div class="grid">
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Cassa & POS</div>
+      <div class="products-grid">
+        
+        <!-- 1. ROTOLI TERMICI -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Cassa & POS</div>
             <h3>Rotoli Termici</h3>
             <p>Carta termica certificata BPA Free per registratori di cassa telematici, POS, bilance ed eliminacode.</p>
-            <button type="button" class="toggle"><span>Vedi misure principali</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Misure principali (Bozza)</div>
-            <table>
-              <thead><tr><th>Misura</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>57 x 20 mt (POS)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>57 x 30 mt (POS / Cassa)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>80 x 60 mt (Cassa Telematica)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>80 x 80 mt (Alto consumo)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>57 x 20 mt (POS)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>57 x 30 mt (POS / Cassa)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>80 x 60 mt (Cassa Telematica)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>80 x 80 mt (Alto consumo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Promozione & Segnaletica</div>
+        <!-- 2. ADESIVI -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Promozione & Segnaletica</div>
             <h3>Adesivi</h3>
             <p>Adesivi resistenti per vetrine, promozioni, avvisi interni, imballaggi e identificazione merci.</p>
-            <button type="button" class="toggle"><span>Vedi misure principali</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Misure principali (Bozza)</div>
-            <table>
-              <thead><tr><th>Misura / Formato</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>Bollini Ø 30 mm (Sconti / Promo)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>Bollini Ø 50 mm (Sconti / Promo)</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>Rettangolari 70 x 50 mm</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-                <tr><td>Adesivi Imballaggio 100 x 70 mm</td><td><span class="price">€ 0,00 / conf.</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura / Formato</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Bollini Ø 30 mm (Sconti / Promo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Bollini Ø 50 mm (Sconti / Promo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Rettangolari 70 x 50 mm</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Adesivi Imballaggio 100 x 70 mm</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Logistica & Bilance</div>
+        <!-- 3. ETICHETTE -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Logistica & Bilance</div>
             <h3>Etichette</h3>
             <p>Etichette in bobina o fogli per stampanti termiche, trasferimento termico, bilance e codici a barre.</p>
-            <button type="button" class="toggle"><span>Vedi misure principali</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Misure principali (Bozza)</div>
-            <table>
-              <thead><tr><th>Misura</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>58 x 43 mm (Bilance / Retail)</td><td><span class="price">€ 0,00 / rotolo</span></td></tr>
-                <tr><td>58 x 60 mm (Bilance / Ingredienti)</td><td><span class="price">€ 0,00 / rotolo</span></td></tr>
-                <tr><td>100 x 50 mm (Magazzino / Barcode)</td><td><span class="price">€ 0,00 / rotolo</span></td></tr>
-                <tr><td>100 x 150 mm (Spedizioni / Corrieri)</td><td><span class="price">€ 0,00 / rotolo</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>58 x 43 mm (Bilance / Retail)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>58 x 60 mm (Bilance / Ingredienti)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>100 x 50 mm (Magazzino / Barcode)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>100 x 150 mm (Spedizioni / Corrieri)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Consumabili Prezzatura</div>
+        <!-- 4. ETICHETTE PREZZATRICE -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Consumabili Prezzatura</div>
             <h3>Etichette Prezzatrice</h3>
             <p>Rotoli di etichette sagomate e rettangolari compatibili con prezzatrici manuali a 1 o 2 righe.</p>
-            <button type="button" class="toggle"><span>Vedi misure principali</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi misure principali</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Misure principali (Bozza)</div>
-            <table>
-              <thead><tr><th>Misura</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>22 x 12 mm (1 riga - onda / rett.)</td><td><span class="price">€ 0,00 / stecca</span></td></tr>
-                <tr><td>26 x 12 mm (1 riga - onda / rett.)</td><td><span class="price">€ 0,00 / stecca</span></td></tr>
-                <tr><td>26 x 16 mm (2 righe - onda / rett.)</td><td><span class="price">€ 0,00 / stecca</span></td></tr>
-                <tr><td>29 x 28 mm (2/3 righe)</td><td><span class="price">€ 0,00 / stecca</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>22 x 12 mm (1 riga - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>26 x 12 mm (1 riga - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>26 x 16 mm (2 righe - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>29 x 28 mm (2/3 righe)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Printex • 1 o 2 Righe • Offerte Speciali</div>
+        <!-- 5. PREZZATRICI -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Printex • 1 o 2 Righe • Offerte Speciali</div>
             <h3>Prezzatrici</h3>
             <p>Prezzatrici Printex a 1 riga o 2 righe per prezzi, lotti e scadenze, disponibili anche in offerte speciali.</p>
-            <button type="button" class="toggle"><span>Vedi modelli Printex e offerte</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi modelli Printex e offerte</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
-            <table>
-              <thead><tr><th>Modello / Misura</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td><td><span class="price">€ 0,00</span></td></tr>
-                <tr><td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td><td><span class="price">€ 0,00</span></td></tr>
-                <tr><td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td><td><span class="price">€ 0,00</span></td></tr>
-                <tr><td>Offerta Speciale Printex + Etichette <span class="offer">Offerta Speciale</span></td><td><span class="price">€ 0,00</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Modello / Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Offerta Speciale Printex + Etichette <span class="offer-badge">Offerta Speciale</span></td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="trigger">
-            <div class="tag">Ricambi Originali</div>
+        <!-- 6. TAMPONI PREZZATRICI -->
+        <article class="product-card">
+          <div class="card-trigger">
+            <div class="product-tag">Ricambi Originali</div>
             <h3>Tamponi Prezzatrici</h3>
             <p>Rulli inchiostratori e tamponi di ricambio per prezzatrici Printex e principali modelli in commercio.</p>
-            <button type="button" class="toggle"><span>Vedi modelli principali</span><span class="arrow">▼</span></button>
+            <button type="button" class="toggle-btn">
+              <span>Vedi modelli principali</span>
+              <span class="arrow">▼</span>
+            </button>
           </div>
-          <div class="acc"><div class="acc-in"><div class="panel">
-            <div class="panel-title">Modelli principali (Bozza)</div>
-            <table>
-              <thead><tr><th>Modello / Misura</th><th>Prezzo</th></tr></thead>
-              <tbody>
-                <tr><td>Tampone Printex 1 Riga (22x12 / 26x12)</td><td><span class="price">€ 0,00</span></td></tr>
-                <tr><td>Tampone Printex 2 Righe (26x16)</td><td><span class="price">€ 0,00</span></td></tr>
-                <tr><td>Tampone ricambio universale</td><td><span class="price">€ 0,00</span></td></tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="mini-btn">Chiedi info o ordina</a>
-          </div></div></div>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Modelli principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Modello / Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Tampone Printex 1 Riga (22x12 / 26x12)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Tampone Printex 2 Righe (26x16)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Tampone ricambio universale</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
         </article>
+
       </div>
     </div>
   </section>
 
-  <section id="chi-siamo" class="about">
-    <div class="wrap">
+  <!-- SEZIONE CHI SIAMO (BOZZA) -->
+  <section id="chi-siamo" class="about-section">
+    <div class="container">
       <div class="about-grid">
-        <div>
-          <div class="tag">La Nostra Azienda</div>
+        <div class="about-text">
+          <div class="product-tag">La Nostra Azienda</div>
           <h2>Chi Siamo</h2>
           <p><strong>Euroffice Italia</strong> è il partner di riferimento per negozi, supermercati, bar, ristoranti, tabaccherie e uffici nella fornitura rapida di consumabili e attrezzature per il punto vendita.</p>
-          <p>Offriamo un assortimento selezionato di rotoli termici omologati, etichette adesive di ogni formato, prezzatrici Printex a 1 e 2 righe e ricambi originali, con qualità costante e assistenza diretta.</p>
+          <p>Offriamo un assortimento selezionato di rotoli termici omologati, etichette adesive di ogni formato, prezzatrici Printex a 1 e 2 righe e ricambi originali, garantendo qualità costante, prezzi competitivi e assistenza diretta per scegliere sempre la soluzione più adatta alla tua attività.</p>
         </div>
-        <div class="boxes">
-          <div class="box"><h4>Forniture Rapide</h4><p>Disponibilità immediata su rotoli, etichette e ricambi di consumo quotidiano.</p></div>
-          <div class="box"><h4>Qualità Certificata</h4><p>Carta termica BPA Free omologata e adesivi testati per ogni superficie.</p></div>
-          <div class="box"><h4>Consulenza Diretta</h4><p>Supporto rapido per individuare la misura esatta per cassa, bilancia o prezzatrice.</p></div>
-          <div class="box"><h4>Offerte Dedicate</h4><p>Pacchetti risparmio su quantità e promozioni speciali su prezzatrici Printex.</p></div>
+
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4>Forniture Rapide</h4>
+            <p>Disponibilità immediata su rotoli, etichette e ricambi di consumo quotidiano.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Qualità Certificata</h4>
+            <p>Carta termica BPA Free omologata e adesivi testati per ogni superficie.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Consulenza Diretta</h4>
+            <p>Supporto rapido per individuare la misura esatta per cassa, bilancia o prezzatrice.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Offerte Dedicate</h4>
+            <p>Pacchetti risparmio su quantità e promozioni speciali su prezzatrici Printex.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- SEZIONE CONTATTI (347 PRIMO, 338 SECONDO) -->
   <section id="contatti">
-    <div class="wrap">
+    <div class="container">
       <div class="contact-card">
         <h2>Contattaci per Ordini e Preventivi</h2>
         <p>Siamo a tua disposizione per informazioni sui prodotti, prezzi riservati e ordini rapidi anche tramite WhatsApp.</p>
-        <div class="c-grid">
-          <div class="c-box">
+        
+        <div class="contact-grid">
+          <div class="contact-box">
             <h4>Telefono / WhatsApp 1</h4>
             <a href="tel:+393472792480">347 2792480</a>
-            <a href="https://wa.me/393472792480" target="_blank" rel="noopener noreferrer" class="wa">Scrivi su WhatsApp</a>
+            <a href="https://wa.me/393472792480" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
           </div>
-          <div class="c-box">
+
+          <div class="contact-box">
             <h4>Telefono / WhatsApp 2</h4>
             <a href="tel:+393384846324">338 4846324</a>
-            <a href="https://wa.me/393384846324" target="_blank" rel="noopener noreferrer" class="wa">Scrivi su WhatsApp</a>
+            <a href="https://wa.me/393384846324" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
           </div>
-          <div class="c-box">
+
+          <div class="contact-box">
             <h4>Email Aziendale</h4>
             <a href="mailto:eurofficeit@gmail.com">eurofficeit@gmail.com</a>
-            <a href="mailto:eurofficeit@gmail.com?subject=Richiesta%20informazioni%20Euroffice%20Italia" class="wa">Invia una Email</a>
+            <a href="mailto:eurofficeit@gmail.com?subject=Richiesta%20informazioni%20Euroffice%20Italia" class="wa-link">Invia una Email</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer>
     <p>&copy; 2026 Euroffice Italia — Forniture e consumabili per attività commerciali | Email: eurofficeit@gmail.com</p>
   </footer>
 
+  <!-- SCRIPT ANIMAZIONE A TENDINA ESCLUSIVA -->
   <script>
-    document.querySelectorAll('.trigger').forEach(function (trigger) {
+    document.querySelectorAll('.card-trigger').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
-        const card = trigger.closest('.card');
-        const wasOpen = card.classList.contains('open');
-        document.querySelectorAll('.card.open').forEach(function (open) { open.classList.remove('open'); });
-        if (!wasOpen) card.classList.add('open');
+        const currentCard = trigger.closest('.product-card');
+        const isAlreadyOpen = currentCard.classList.contains('open');
+
+        document.querySelectorAll('.product-card.open').forEach(function (openCard) {
+          openCard.classList.remove('open');
+        });
+
+        if (!isAlreadyOpen) {
+          currentCard.classList.add('open');
+        }
       });
     });
   </script>
+
 </body>
 </html>
