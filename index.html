@@ -23,8 +23,15 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      scroll-behavior: smooth;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
     }
 
     body {
@@ -38,9 +45,9 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
+      background: #ffffff;
       border-bottom: 2px solid var(--red-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
     .nav-container {
@@ -75,8 +82,10 @@
     nav a {
       text-decoration: none;
       color: var(--text-dark);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
+      padding: 6px 4px;
+      cursor: pointer;
       transition: color 0.2s;
     }
 
@@ -138,6 +147,7 @@
       font-weight: 700;
       text-decoration: none;
       font-size: 0.96rem;
+      cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -155,13 +165,13 @@
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1.5px solid #ffffff;
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.26);
     }
 
     /* SEZIONI GENERALI */
@@ -231,9 +241,6 @@
       font-size: 1.32rem;
       color: var(--text-dark);
       margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .product-card p {
@@ -287,7 +294,7 @@
     }
 
     .measures-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -502,24 +509,24 @@
   <!-- INTESTAZIONE E MENU -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">Euroffice <span>Italia</span></a>
+      <a href="#top" class="logo">Euroffice <span>Italia</span></a>
       <nav>
-        <a href="#prodotti">Prodotti</a>
-        <a href="#chi-siamo">Chi Siamo</a>
-        <a href="#contatti">Contatti</a>
+        <a href="#prodotti" data-scroll-target="prodotti">Prodotti</a>
+        <a href="#chi-siamo" data-scroll-target="chi-siamo">Chi Siamo</a>
+        <a href="#contatti" data-scroll-target="contatti">Contatti</a>
       </nav>
     </div>
   </header>
 
   <!-- HERO PRINCIPALE -->
-  <section class="hero">
+  <section id="top" class="hero">
     <div class="hero-content">
       <span class="badge">Forniture professionali per punti vendita e aziende</span>
       <h1>Tutto per l'etichettatura, la stampa e la gestione del tuo punto vendita</h1>
       <p>Rotoli termici omologati, etichette adesive, prezzatrici Printex a 1 o 2 righe, offerte speciali e ricambi originali per negozi, supermercati, bar, ristoranti e uffici.</p>
       <div class="hero-buttons">
-        <a href="#prodotti" class="btn btn-white">Esplora Categorie e Misure</a>
-        <a href="#contatti" class="btn btn-outline">Contattaci Subito</a>
+        <a href="#prodotti" data-scroll-target="prodotti" class="btn btn-white">Esplora Categorie e Misure</a>
+        <a href="#contatti" data-scroll-target="contatti" class="btn btn-outline">Contattaci Subito</a>
       </div>
     </div>
   </section>
@@ -529,24 +536,67 @@
     <div class="container">
       <div class="section-header">
         <h2>I Nostri Prodotti</h2>
-        <p>Clicca su una categoria per visualizzare le misure principali disponibili e i relativi prezzi.</p>
+        <p>Clicca su una categoria per visualizzare le misure principali disponibili.</p>
       </div>
 
       <div class="products-grid">
         
         <!-- 1. ROTOLI TERMICI -->
         <article class="product-card" id="cat-rotoli">
-          <div class="card-header-clickable" onclick="toggleCard('cat-rotoli')">
+          <div class="card-header-clickable" data-card-id="cat-rotoli">
             <div class="product-tag">Cassa & POS</div>
             <h3>Rotoli Termici</h3>
             <p>Carta termica certificata BPA Free per registratori di cassa telematici, POS, bilance ed eliminacode.</p>
           </div>
-          <button type="button" class="toggle-btn" onclick="toggleCard('cat-rotoli')">
+          <button type="button" class="toggle-btn" data-card-id="cat-rotoli">
             <span>Vedi misure principali</span>
             <span class="arrow">▼</span>
           </button>
           <div class="measures-panel">
-            <div class="measures-title">Misure principali disponibili</div>
+            <div class="measures-title">Misure principali</div>
+            <table class="measures-table">
+              <thead>
+                <tr>
+                  <th>Misura</th>
+                  <th>Prezzo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>57 x 20 mm (o mt)</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>57 x 30 mm (o mt)</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>80 x 60 mm (o mt)</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>80 x 80 mm (o mt)</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
+          </div>
+        </article>
+
+        <!-- 2. ADESIVI -->
+        <article class="product-card" id="cat-adesivi">
+          <div class="card-header-clickable" data-card-id="cat-adesivi">
+            <div class="product-tag">Promozione & Segnaletica</div>
+            <h3>Adesivi</h3>
+            <p>Adesivi resistenti per vetrine, promozioni, avvisi interni, imballaggi e identificazione merci.</p>
+          </div>
+          <button type="button" class="toggle-btn" data-card-id="cat-adesivi">
+            <span>Vedi misure principali</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="measures-panel">
+            <div class="measures-title">Misure principali</div>
             <table class="measures-table">
               <thead>
                 <tr>
@@ -556,71 +606,68 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>57 mm x 20 mt (POS)</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
+                  <td>Ø 30 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
                 </tr>
                 <tr>
-                  <td>57 mm x 30 mt (POS / Cassa)</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
+                  <td>Ø 50 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
                 </tr>
                 <tr>
-                  <td>80 mm x 60 mt (Cassa Telematica)</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
+                  <td>70 x 50 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
                 </tr>
                 <tr>
-                  <td>80 mm x 80 mt (Alto consumo)</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
+                  <td>100 x 70 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
                 </tr>
               </tbody>
             </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina Rotoli Termici</a>
-          </div>
-        </article>
-
-        <!-- 2. ADESIVI -->
-        <article class="product-card" id="cat-adesivi">
-          <div class="card-header-clickable" onclick="toggleCard('cat-adesivi')">
-            <div class="product-tag">Promozione & Segnaletica</div>
-            <h3>Adesivi</h3>
-            <p>Adesivi resistenti per vetrine, promozioni, avvisi interni, imballaggi e identificazione merci.</p>
-          </div>
-          <button type="button" class="toggle-btn" onclick="toggleCard('cat-adesivi')">
-            <span>Vedi misure principali</span>
-            <span class="arrow">▼</span>
-          </button>
-          <div class="measures-panel">
-            <div class="measures-title">Tipologie e formati principali</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Formato / Tipo</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Bollini promozionali Ø 30 / 50 mm</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
-                </tr>
-                <tr>
-                  <td>Adesivi rettangolari 70 x 50 mm</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
-                </tr>
-                <tr>
-                  <td>Adesivi per imballaggio / Fragile</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
-                </tr>
-                <tr>
-                  <td>Vetrofanie e formati personalizzati</td>
-                  <td><span class="price-badge">Su richiesta</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina Adesivi</a>
+            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
           </div>
         </article>
 
         <!-- 3. ETICHETTE -->
         <article class="product-card" id="cat-etichette">
-          <div class="card-header-clickable" onclick="toggleCard('cat-etichette')">
-            <div class="product
+          <div class="card-header-clickable" data-card-id="cat-etichette">
+            <div class="product-tag">Logistica & Bilance</div>
+            <h3>Etichette</h3>
+            <p>Etichette in bobina o fogli per stampanti termiche, trasferimento termico, bilance e codici a barre.</p>
+          </div>
+          <button type="button" class="toggle-btn" data-card-id="cat-etichette">
+            <span>Vedi misure principali</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="measures-panel">
+            <div class="measures-title">Misure principali</div>
+            <table class="measures-table">
+              <thead>
+                <tr>
+                  <th>Misura</th>
+                  <th>Prezzo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>58 x 43 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>58 x 60 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>100 x 50 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+                <tr>
+                  <td>100 x 150 mm</td>
+                  <td><span class="price-badge">--,-- €</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="#contatti" data-scroll-target="contatti" class="order-mini-btn">Chiedi info o ordina</a>
+          </div>
+        </article>
+
+        <!-- 4. ETICH
