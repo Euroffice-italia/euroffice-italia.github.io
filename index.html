@@ -199,7 +199,7 @@
       font-size: 1.02rem;
     }
 
-    /* GRIGLIA PRODOTTI CON DETAILS ESCLUSIVO */
+    /* GRIGLIA PRODOTTI CON ANIMAZIONE A TENDINA FLUIDA */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -207,28 +207,24 @@
       align-items: start;
     }
 
-    details.product-card {
+    .product-card {
       background: var(--bg-white);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
     }
 
-    details.product-card:hover,
-    details.product-card[open] {
+    .product-card:hover,
+    .product-card.open {
       border-color: var(--red-primary);
-      box-shadow: 0 12px 28px rgba(211, 47, 47, 0.1);
+      box-shadow: 0 12px 28px rgba(211, 47, 47, 0.12);
     }
 
-    details.product-card summary {
-      list-style: none;
+    .card-trigger {
       cursor: pointer;
-    }
-
-    details.product-card summary::-webkit-details-marker {
-      display: none;
+      user-select: none;
     }
 
     .product-tag {
@@ -252,7 +248,7 @@
       margin-bottom: 16px;
     }
 
-    .fake-btn {
+    .toggle-btn {
       width: 100%;
       background: var(--red-light);
       color: var(--red-primary);
@@ -261,29 +257,47 @@
       border-radius: 9px;
       font-weight: 700;
       font-size: 0.92rem;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    details.product-card:hover .fake-btn,
-    details.product-card[open] .fake-btn {
+    .product-card:hover .toggle-btn,
+    .product-card.open .toggle-btn {
       background: var(--red-primary);
       color: #ffffff;
       border-color: var(--red-primary);
     }
 
     .arrow {
-      transition: transform 0.2s ease;
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
       font-size: 0.85rem;
     }
 
-    details.product-card[open] .arrow {
+    .product-card.open .arrow {
       transform: rotate(180deg);
     }
 
-    /* PANNELLO MISURE ESPLOSO */
+    /* ANIMAZIONE A TENDINA (GRID ROW TRANSITION) */
+    .accordion-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s ease;
+    }
+
+    .product-card.open .accordion-wrapper {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
     .measures-panel {
       margin-top: 18px;
       padding-top: 16px;
@@ -533,264 +547,288 @@
     <div class="container">
       <div class="section-header">
         <h2>I Nostri Prodotti</h2>
-        <p>Clicca su una categoria per aprire l'elenco delle misure principali e dei prezzi.</p>
+        <p>Clicca su una categoria per aprire a tendina le misure principali e i prezzi.</p>
       </div>
 
       <div class="products-grid">
         
         <!-- 1. ROTOLI TERMICI -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Cassa & POS</div>
             <h3>Rotoli Termici</h3>
             <p>Carta termica certificata BPA Free per registratori di cassa telematici, POS, bilance ed eliminacode.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi misure principali</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Misure principali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Misura</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>57 x 20 mt (POS)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>57 x 30 mt (POS / Cassa)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>80 x 60 mt (Cassa Telematica)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>80 x 80 mt (Alto consumo)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>57 x 20 mt (POS)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>57 x 30 mt (POS / Cassa)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>80 x 60 mt (Cassa Telematica)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>80 x 80 mt (Alto consumo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- 2. ADESIVI -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Promozione & Segnaletica</div>
             <h3>Adesivi</h3>
             <p>Adesivi resistenti per vetrine, promozioni, avvisi interni, imballaggi e identificazione merci.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi misure principali</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Misure principali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Misura / Formato</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Bollini Ø 30 mm (Sconti / Promo)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>Bollini Ø 50 mm (Sconti / Promo)</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>Rettangolari 70 x 50 mm</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-                <tr>
-                  <td>Adesivi Imballaggio 100 x 70 mm</td>
-                  <td><span class="price-badge">€ 0,00 / conf.</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura / Formato</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Bollini Ø 30 mm (Sconti / Promo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Bollini Ø 50 mm (Sconti / Promo)</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Rettangolari 70 x 50 mm</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                    <tr>
+                      <td>Adesivi Imballaggio 100 x 70 mm</td>
+                      <td><span class="price-badge">€ 0,00 / conf.</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- 3. ETICHETTE -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Logistica & Bilance</div>
             <h3>Etichette</h3>
             <p>Etichette in bobina o fogli per stampanti termiche, trasferimento termico, bilance e codici a barre.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi misure principali</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Misure principali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Misura</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>58 x 43 mm (Bilance / Retail)</td>
-                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
-                </tr>
-                <tr>
-                  <td>58 x 60 mm (Bilance / Ingredienti)</td>
-                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
-                </tr>
-                <tr>
-                  <td>100 x 50 mm (Magazzino / Barcode)</td>
-                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
-                </tr>
-                <tr>
-                  <td>100 x 150 mm (Spedizioni / Corrieri)</td>
-                  <td><span class="price-badge">€ 0,00 / rotolo</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>58 x 43 mm (Bilance / Retail)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>58 x 60 mm (Bilance / Ingredienti)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>100 x 50 mm (Magazzino / Barcode)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                    <tr>
+                      <td>100 x 150 mm (Spedizioni / Corrieri)</td>
+                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- 4. ETICHETTE PREZZATRICE -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Consumabili Prezzatura</div>
             <h3>Etichette Prezzatrice</h3>
             <p>Rotoli di etichette sagomate e rettangolari compatibili con prezzatrici manuali a 1 o 2 righe.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi misure principali</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Misure principali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Misura</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>22 x 12 mm (1 riga - onda / rett.)</td>
-                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                </tr>
-                <tr>
-                  <td>26 x 12 mm (1 riga - onda / rett.)</td>
-                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                </tr>
-                <tr>
-                  <td>26 x 16 mm (2 righe - onda / rett.)</td>
-                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                </tr>
-                <tr>
-                  <td>29 x 28 mm (2/3 righe)</td>
-                  <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Misure principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>22 x 12 mm (1 riga - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>26 x 12 mm (1 riga - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>26 x 16 mm (2 righe - onda / rett.)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                    <tr>
+                      <td>29 x 28 mm (2/3 righe)</td>
+                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- 5. PREZZATRICI -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Printex • 1 o 2 Righe • Offerte Speciali</div>
             <h3>Prezzatrici</h3>
             <p>Prezzatrici Printex a 1 riga o 2 righe per prezzi, lotti e scadenze, disponibili anche in offerte speciali.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi modelli Printex e offerte</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Modello / Misura</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-                <tr>
-                  <td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-                <tr>
-                  <td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-                <tr>
-                  <td>Offerta Speciale Printex + Etichette <span class="offer-badge">Offerta Speciale</span></td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Modello / Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Offerta Speciale Printex + Etichette <span class="offer-badge">Offerta Speciale</span></td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- 6. TAMPONI PREZZATRICI -->
-        <details class="product-card" name="categorie">
-          <summary>
+        <article class="product-card">
+          <div class="card-trigger">
             <div class="product-tag">Ricambi Originali</div>
             <h3>Tamponi Prezzatrici</h3>
             <p>Rulli inchiostratori e tamponi di ricambio per prezzatrici Printex e principali modelli in commercio.</p>
-            <div class="fake-btn">
+            <button type="button" class="toggle-btn">
               <span>Vedi modelli principali</span>
               <span class="arrow">▼</span>
-            </div>
-          </summary>
-          <div class="measures-panel">
-            <div class="measures-title">Modelli principali (Bozza)</div>
-            <table class="measures-table">
-              <thead>
-                <tr>
-                  <th>Modello / Misura</th>
-                  <th>Prezzo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tampone Printex 1 Riga (22x12 / 26x12)</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-                <tr>
-                  <td>Tampone Printex 2 Righe (26x16)</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-                <tr>
-                  <td>Tampone ricambio universale</td>
-                  <td><span class="price-badge">€ 0,00</span></td>
-                </tr>
-              </tbody>
-            </table>
-            <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+            </button>
           </div>
-        </details>
+          <div class="accordion-wrapper">
+            <div class="accordion-inner">
+              <div class="measures-panel">
+                <div class="measures-title">Modelli principali (Bozza)</div>
+                <table class="measures-table">
+                  <thead>
+                    <tr>
+                      <th>Modello / Misura</th>
+                      <th>Prezzo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Tampone Printex 1 Riga (22x12 / 26x12)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Tampone Printex 2 Righe (26x16)</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                    <tr>
+                      <td>Tampone ricambio universale</td>
+                      <td><span class="price-badge">€ 0,00</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
       </div>
     </div>
@@ -829,7 +867,7 @@
     </div>
   </section>
 
-  <!-- SEZIONE CONTATTI (NUMERI INVERTITI: 347 PRIMO, 338 SECONDO) -->
+  <!-- SEZIONE CONTATTI (347 PRIMO, 338 SECONDO) -->
   <section id="contatti">
     <div class="container">
       <div class="contact-card">
@@ -863,6 +901,24 @@
   <footer>
     <p>&copy; 2026 Euroffice Italia — Forniture e consumabili per attività commerciali | Email: eurofficeit@gmail.com</p>
   </footer>
+
+  <!-- SCRIPT ANIMAZIONE A TENDINA ESCLUSIVA -->
+  <script>
+    document.querySelectorAll('.card-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        const currentCard = trigger.closest('.product-card');
+        const isAlreadyOpen = currentCard.classList.contains('open');
+
+        document.querySelectorAll('.product-card.open').forEach(function (openCard) {
+          openCard.classList.remove('open');
+        });
+
+        if (!isAlreadyOpen) {
+          currentCard.classList.add('open');
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
