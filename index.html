@@ -31,7 +31,7 @@
     }
 
     section[id] {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 88px;
     }
 
     body {
@@ -53,23 +53,38 @@
     .nav-container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .logo {
-      font-size: 1.45rem;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .site-logo-img {
+      height: 54px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--red-primary);
-      text-decoration: none;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
     }
 
-    .logo span {
+    .brand-text span {
       color: var(--text-dark);
     }
 
@@ -281,7 +296,7 @@
       transform: rotate(180deg);
     }
 
-    /* ANIMAZIONE A TENDINA (GRID ROW TRANSITION) */
+    /* ANIMAZIONE A TENDINA */
     .accordion-wrapper {
       display: grid;
       grid-template-rows: 0fr;
@@ -509,6 +524,12 @@
       .about-highlights {
         grid-template-columns: 1fr;
       }
+      .site-logo-img {
+        height: 44px;
+      }
+      .brand-text {
+        font-size: 1.15rem;
+      }
       nav {
         gap: 14px;
       }
@@ -517,10 +538,13 @@
 </head>
 <body>
 
-  <!-- INTESTAZIONE E MENU -->
+  <!-- INTESTAZIONE E MENU CON LOGO -->
   <header>
     <div class="nav-container">
-      <a href="#top" class="logo">Euroffice <span>Italia</span></a>
+      <a href="#top" class="brand-link">
+        <img src="logo.jpg" alt="Logo Euroffice Italia - Etichettatura e Consumabili" class="site-logo-img">
+        <span class="brand-text">Euroffice <span>Italia</span></span>
+      </a>
       <nav>
         <a href="#prodotti">Prodotti</a>
         <a href="#chi-siamo">Chi Siamo</a>
@@ -682,243 +706,4 @@
                       <td><span class="price-badge">€ 0,00 / rotolo</span></td>
                     </tr>
                     <tr>
-                      <td>100 x 150 mm (Spedizioni / Corrieri)</td>
-                      <td><span class="price-badge">€ 0,00 / rotolo</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. ETICHETTE PREZZATRICE -->
-        <article class="product-card">
-          <div class="card-trigger">
-            <div class="product-tag">Consumabili Prezzatura</div>
-            <h3>Etichette Prezzatrice</h3>
-            <p>Rotoli di etichette sagomate e rettangolari compatibili con prezzatrici manuali a 1 o 2 righe.</p>
-            <button type="button" class="toggle-btn">
-              <span>Vedi misure principali</span>
-              <span class="arrow">▼</span>
-            </button>
-          </div>
-          <div class="accordion-wrapper">
-            <div class="accordion-inner">
-              <div class="measures-panel">
-                <div class="measures-title">Misure principali (Bozza)</div>
-                <table class="measures-table">
-                  <thead>
-                    <tr>
-                      <th>Misura</th>
-                      <th>Prezzo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>22 x 12 mm (1 riga - onda / rett.)</td>
-                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                    </tr>
-                    <tr>
-                      <td>26 x 12 mm (1 riga - onda / rett.)</td>
-                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                    </tr>
-                    <tr>
-                      <td>26 x 16 mm (2 righe - onda / rett.)</td>
-                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                    </tr>
-                    <tr>
-                      <td>29 x 28 mm (2/3 righe)</td>
-                      <td><span class="price-badge">€ 0,00 / stecca</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. PREZZATRICI -->
-        <article class="product-card">
-          <div class="card-trigger">
-            <div class="product-tag">Printex • 1 o 2 Righe • Offerte Speciali</div>
-            <h3>Prezzatrici</h3>
-            <p>Prezzatrici Printex a 1 riga o 2 righe per prezzi, lotti e scadenze, disponibili anche in offerte speciali.</p>
-            <button type="button" class="toggle-btn">
-              <span>Vedi modelli Printex e offerte</span>
-              <span class="arrow">▼</span>
-            </button>
-          </div>
-          <div class="accordion-wrapper">
-            <div class="accordion-inner">
-              <div class="measures-panel">
-                <div class="measures-title">Prezzatrici Printex e Offerte Speciali (Bozza)</div>
-                <table class="measures-table">
-                  <thead>
-                    <tr>
-                      <th>Modello / Misura</th>
-                      <th>Prezzo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Prezzatrice Printex 1 Riga (22 x 12 mm)</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                    <tr>
-                      <td>Prezzatrice Printex 1 Riga (26 x 12 mm)</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                    <tr>
-                      <td>Prezzatrice Printex 2 Righe (26 x 16 mm)</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                    <tr>
-                      <td>Offerta Speciale Printex + Etichette <span class="offer-badge">Offerta Speciale</span></td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6. TAMPONI PREZZATRICI -->
-        <article class="product-card">
-          <div class="card-trigger">
-            <div class="product-tag">Ricambi Originali</div>
-            <h3>Tamponi Prezzatrici</h3>
-            <p>Rulli inchiostratori e tamponi di ricambio per prezzatrici Printex e principali modelli in commercio.</p>
-            <button type="button" class="toggle-btn">
-              <span>Vedi modelli principali</span>
-              <span class="arrow">▼</span>
-            </button>
-          </div>
-          <div class="accordion-wrapper">
-            <div class="accordion-inner">
-              <div class="measures-panel">
-                <div class="measures-title">Modelli principali (Bozza)</div>
-                <table class="measures-table">
-                  <thead>
-                    <tr>
-                      <th>Modello / Misura</th>
-                      <th>Prezzo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Tampone Printex 1 Riga (22x12 / 26x12)</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                    <tr>
-                      <td>Tampone Printex 2 Righe (26x16)</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                    <tr>
-                      <td>Tampone ricambio universale</td>
-                      <td><span class="price-badge">€ 0,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-                <a href="#contatti" class="order-mini-btn">Chiedi info o ordina</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SEZIONE CHI SIAMO (BOZZA) -->
-  <section id="chi-siamo" class="about-section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <div class="product-tag">La Nostra Azienda</div>
-          <h2>Chi Siamo</h2>
-          <p><strong>Euroffice Italia</strong> è il partner di riferimento per negozi, supermercati, bar, ristoranti, tabaccherie e uffici nella fornitura rapida di consumabili e attrezzature per il punto vendita.</p>
-          <p>Offriamo un assortimento selezionato di rotoli termici omologati, etichette adesive di ogni formato, prezzatrici Printex a 1 e 2 righe e ricambi originali, garantendo qualità costante, prezzi competitivi e assistenza diretta per scegliere sempre la soluzione più adatta alla tua attività.</p>
-        </div>
-
-        <div class="about-highlights">
-          <div class="highlight-box">
-            <h4>Forniture Rapide</h4>
-            <p>Disponibilità immediata su rotoli, etichette e ricambi di consumo quotidiano.</p>
-          </div>
-          <div class="highlight-box">
-            <h4>Qualità Certificata</h4>
-            <p>Carta termica BPA Free omologata e adesivi testati per ogni superficie.</p>
-          </div>
-          <div class="highlight-box">
-            <h4>Consulenza Diretta</h4>
-            <p>Supporto rapido per individuare la misura esatta per cassa, bilancia o prezzatrice.</p>
-          </div>
-          <div class="highlight-box">
-            <h4>Offerte Dedicate</h4>
-            <p>Pacchetti risparmio su quantità e promozioni speciali su prezzatrici Printex.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEZIONE CONTATTI (347 PRIMO, 338 SECONDO) -->
-  <section id="contatti">
-    <div class="container">
-      <div class="contact-card">
-        <h2>Contattaci per Ordini e Preventivi</h2>
-        <p>Siamo a tua disposizione per informazioni sui prodotti, prezzi riservati e ordini rapidi anche tramite WhatsApp.</p>
-        
-        <div class="contact-grid">
-          <div class="contact-box">
-            <h4>Telefono / WhatsApp 1</h4>
-            <a href="tel:+393472792480">347 2792480</a>
-            <a href="https://wa.me/393472792480" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
-          </div>
-
-          <div class="contact-box">
-            <h4>Telefono / WhatsApp 2</h4>
-            <a href="tel:+393384846324">338 4846324</a>
-            <a href="https://wa.me/393384846324" target="_blank" rel="noopener noreferrer" class="wa-link">Scrivi su WhatsApp</a>
-          </div>
-
-          <div class="contact-box">
-            <h4>Email Aziendale</h4>
-            <a href="mailto:eurofficeit@gmail.com">eurofficeit@gmail.com</a>
-            <a href="mailto:eurofficeit@gmail.com?subject=Richiesta%20informazioni%20Euroffice%20Italia" class="wa-link">Invia una Email</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2026 Euroffice Italia — Forniture e consumabili per attività commerciali | Email: eurofficeit@gmail.com</p>
-  </footer>
-
-  <!-- SCRIPT ANIMAZIONE A TENDINA ESCLUSIVA -->
-  <script>
-    document.querySelectorAll('.card-trigger').forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        const currentCard = trigger.closest('.product-card');
-        const isAlreadyOpen = currentCard.classList.contains('open');
-
-        document.querySelectorAll('.product-card.open').forEach(function (openCard) {
-          openCard.classList.remove('open');
-        });
-
-        if (!isAlreadyOpen) {
-          currentCard.classList.add('open');
-        }
-      });
-    });
-  </script>
-
-</body>
-</html>
+                      <td>100 x 150 mm (
